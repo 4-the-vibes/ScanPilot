@@ -1,0 +1,36 @@
+{
+  "id": "toyota",
+  "make": "Toyota",
+  "name": "Toyota / Lexus (CAN, 2008+)",
+  "description": "Common 11-bit diagnostic addresses for Toyota and Lexus. Body ECUs sit behind 0x750 and need ISO-TP extended addressing (AT CEA) — a genuine ELM327 v1.4+, OBDLink or a good clone is required for those.",
+  "wmi": ["JT", "4T", "5T", "2T", "5YF", "JTH", "2T2"],
+  "modules": [
+    { "id": "ecm", "name": "Engine", "tx": "7E0", "category": "powertrain", "confidence": "standard" },
+    { "id": "tcm", "name": "Transmission", "tx": "7E1", "category": "powertrain", "confidence": "standard" },
+    { "id": "hv", "name": "Hybrid control", "tx": "7E2", "category": "powertrain", "confidence": "community" },
+    { "id": "abs", "name": "ABS / VSC", "tx": "7B0", "category": "chassis", "confidence": "community" },
+    { "id": "eps", "name": "Power steering", "tx": "7A1", "category": "chassis", "confidence": "community" },
+    { "id": "srs", "name": "Airbag", "tx": "780", "category": "safety", "confidence": "community" },
+    { "id": "meter", "name": "Combination meter", "tx": "7C0", "category": "infotainment", "confidence": "community" },
+    { "id": "ac", "name": "Air conditioning", "tx": "7C4", "category": "comfort", "confidence": "community" },
+    { "id": "mainbody", "name": "Main body ECU", "tx": "750", "rx": "758", "extAddr": "40", "dialect": "kwp", "category": "body", "confidence": "community" }
+  ],
+  "pids": [],
+  "features": [],
+  "actions": [],
+  "notes": [
+    {
+      "title": "Body ECU access",
+      "text": "Toyota customisations (auto lock by speed, unlock on shift to P, DRL, chime volume, etc.) live in the body ECUs behind gateway address 0x750 and use extended addressing. If the adapter answers '?' to AT CEA it can't reach them — the app will say so."
+    },
+    {
+      "title": "Finding settings",
+      "text": "Many Toyotas expose some customisations in the head unit or cluster settings. Use DID Explorer (KWP mode, local identifiers 01–FE) on the Main body ECU: snapshot, change one setting in the car, snapshot again, compare."
+    },
+    {
+      "title": "Oil maintenance reset",
+      "text": "Toyota oil maintenance reminders are reset from the cluster (Settings → Vehicle Settings → Scheduled Maintenance on newer cars, or trip/odo button procedure on older cars). No scan tool needed."
+    }
+  ],
+  "dtcDescriptions": {}
+}

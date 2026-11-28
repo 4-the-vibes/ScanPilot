@@ -1,0 +1,27 @@
+{
+  "id": "generic",
+  "make": "Generic",
+  "name": "Generic OBD2 / UDS",
+  "description": "Works on any OBD2 vehicle (1996+ US, 2001+ gasoline / 2004+ diesel EU, 2007+ most others). Standard ISO 14229 identification and fault-memory services for any module found by a scan.",
+  "wmi": [],
+  "modules": [
+    { "id": "engine", "name": "Engine (OBD)", "tx": "7E0", "category": "powertrain", "confidence": "standard" },
+    { "id": "trans", "name": "Transmission (OBD)", "tx": "7E1", "category": "powertrain", "confidence": "standard" },
+    { "id": "engine29", "name": "Engine (OBD, 29-bit)", "tx": "18DA10F1", "category": "powertrain", "confidence": "standard" },
+    { "id": "trans29", "name": "Transmission (OBD, 29-bit)", "tx": "18DA18F1", "category": "powertrain", "confidence": "standard" }
+  ],
+  "pids": [],
+  "features": [],
+  "actions": [],
+  "notes": [
+    {
+      "title": "What works on every car",
+      "text": "Read/clear engine codes (stored, pending, permanent), freeze frame, readiness monitors, VIN/calibration IDs and all standard live data PIDs. Module scan + identification + module fault codes work on any UDS module the adapter can reach through the OBD port."
+    },
+    {
+      "title": "Safety policy",
+      "text": "The app never writes to engine, transmission, brake, steering, ADAS, airbag, immobiliser or gateway modules, never opens programming sessions, never resets or flashes modules, and only writes when the vehicle is stationary. Every coding change is backed up and verified."
+    }
+  ],
+  "dtcDescriptions": {}
+}

@@ -1,0 +1,74 @@
+{
+  "id": "demo",
+  "make": "Demo",
+  "name": "Demo car (simulator)",
+  "description": "Profile for the built-in simulator so every screen, including coding and actions, can be tried without a vehicle.",
+  "wmi": ["SIM"],
+  "modules": [
+    { "id": "engine", "name": "Engine", "tx": "7E0", "category": "powertrain", "confidence": "standard" },
+    { "id": "body", "name": "Demo body module", "tx": "740", "rx": "748", "category": "body", "confidence": "verified" }
+  ],
+  "pids": [
+    { "id": "demo_lock_timer", "name": "Relock timer (raw)", "module": "body", "request": "220120", "formula": "B", "unit": "", "min": 0, "max": 64, "confidence": "verified" }
+  ],
+  "features": [
+    {
+      "id": "demo_auto_lock",
+      "name": "Auto door lock",
+      "description": "Locks all doors automatically when driving off.",
+      "module": "body",
+      "read": "220121",
+      "writePrefix": "2E0121",
+      "session": "03",
+      "byte": 0,
+      "mask": "01",
+      "options": [ { "label": "Off", "value": "00" }, { "label": "On", "value": "01" } ],
+      "confidence": "verified",
+      "source": "Simulator"
+    },
+    {
+      "id": "demo_relock",
+      "name": "Security relock timer",
+      "description": "Doors re-lock if no door is opened after unlocking.",
+      "module": "body",
+      "read": "220120",
+      "writePrefix": "2E0120",
+      "session": "03",
+      "byte": 1,
+      "mask": "FF",
+      "options": [ { "label": "15 s", "value": "08" }, { "label": "30 s", "value": "10" }, { "label": "60 s", "value": "20" } ],
+      "confidence": "verified",
+      "source": "Simulator"
+    }
+  ],
+  "actions": [
+    {
+      "id": "demo_lock",
+      "name": "Lock all doors",
+      "group": "Door locks",
+      "description": "I/O control of the door lock actuator.",
+      "module": "body",
+      "session": "03",
+      "steps": [ { "send": "2F03000301", "delayMs": 300 } ],
+      "restore": [ { "send": "2F030000" } ],
+      "confidence": "verified",
+      "source": "Simulator"
+    },
+    {
+      "id": "demo_unlock",
+      "name": "Unlock all doors",
+      "group": "Door locks",
+      "description": "I/O control of the door lock actuator.",
+      "module": "body",
+      "session": "03",
+      "steps": [ { "send": "2F03000300", "delayMs": 300 } ],
+      "restore": [ { "send": "2F030000" } ],
+      "confidence": "verified",
+      "source": "Simulator"
+    }
+  ],
+  "notes": [
+    { "title": "Demo mode", "text": "Everything here talks to a simulated car. Engine must be 'off' (Tools → Demo controls) before coding writes succeed — the same rule the app enforces on a real vehicle." }
+  ],
+  "dtcDescriptions": { "B1234": "Demo: driver door lock actuator circuit" }
+}

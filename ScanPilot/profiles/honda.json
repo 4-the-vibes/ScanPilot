@@ -1,0 +1,44 @@
+{
+  "id": "honda",
+  "make": "Honda",
+  "name": "Honda (2013+ CAN, incl. 2016 Accord)",
+  "description": "Module map for 9th/10th-gen Honda CAN vehicles. Manufacturer diagnostics use 29-bit ISO-TP (18DAxxF1); OBD2 itself may be 11-bit — the app switches automatically.",
+  "wmi": ["1HG", "2HG", "3HG", "JHM", "5FN", "5J6", "19X", "2HK", "7FA", "SHH", "SHS"],
+  "modules": [
+    { "id": "pgmfi", "name": "PGM-FI (engine)", "tx": "18DA10F1", "category": "powertrain", "confidence": "community" },
+    { "id": "tcm", "name": "Transmission", "tx": "18DA1EF1", "category": "powertrain", "confidence": "community" },
+    { "id": "vsa", "name": "VSA / ABS", "tx": "18DA28F1", "category": "chassis", "confidence": "community" },
+    { "id": "eps", "name": "Electric power steering", "tx": "18DA30F1", "category": "chassis", "confidence": "community" },
+    { "id": "srs", "name": "SRS (airbags)", "tx": "18DA53F1", "category": "safety", "confidence": "community" },
+    { "id": "gauge", "name": "Gauge control module (meter)", "tx": "18DA60F1", "category": "infotainment", "confidence": "community" },
+    { "id": "radar", "name": "Forward radar (ACC)", "tx": "18DAB0F1", "category": "chassis", "confidence": "community" },
+    { "id": "camera", "name": "Forward camera (LKAS)", "tx": "18DAB5F1", "category": "chassis", "confidence": "community" },
+    { "id": "gateway", "name": "Gateway", "tx": "18DAEFF1", "category": "gateway", "confidence": "community" }
+  ],
+  "pids": [],
+  "features": [],
+  "actions": [],
+  "notes": [
+    {
+      "title": "Where these addresses come from",
+      "text": "Module addresses are from the open-source openpilot project's Honda firmware-query list. Run Modules → Scan (29-bit) to confirm what your car actually answers, and to find body modules (MICU / keyless / door) that aren't listed here."
+    },
+    {
+      "title": "Settings your 2016 Accord already exposes",
+      "text": "The 9th-gen Accord has a built-in customisation menu (Settings → Vehicle on the touch screen / i-MID). It covers door lock/unlock modes, auto door lock and unlock, keyless access beep and light flash, headlight auto-off timer, interior light dimming, security relock timer and more. Change settings there first — it's the factory-supported route."
+    },
+    {
+      "title": "Finding a coding location for a setting",
+      "text": "Tools → DID Explorer: pick a body module found by the scan, take snapshot A, change ONE setting in the car's Vehicle Settings menu, take snapshot B, and compare. The identifier and bits that changed are where that setting is stored. With Advanced mode on you can save it as a feature and switch it from the app afterwards (backup + verify happen automatically)."
+    },
+    {
+      "title": "Service functions on this car",
+      "text": "Maintenance Minder (oil life) reset and TPMS calibration are both done from the instrument panel / Vehicle Settings on the 2016 Accord; no scan tool is required. Clearing engine codes (Codes → Clear) also resets readiness monitors — drive normally for a few days before an emissions test."
+    },
+    {
+      "title": "Door lock / unlock",
+      "text": "Honda's body actuator commands are not published. No lock/unlock command is bundled rather than guessing at bytes sent to the body module. If you identify the command for your car, add it to My definitions as an action — it runs only when the car is stationary and always hands control back to the module afterwards."
+    }
+  ],
+  "dtcDescriptions": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "nissan",
+  "make": "Nissan",
+  "name": "Nissan / Infiniti (CAN, 2008+)",
+  "description": "Common 11-bit diagnostic addresses for Nissan (CONSULT-style). Response ids are request + 0x20 for most chassis/body modules.",
+  "wmi": ["JN1", "JN6", "JN8", "1N4", "1N6", "3N1", "3N6", "5N1", "5N3", "JNK", "JNR"],
+  "modules": [
+    { "id": "ecm", "name": "Engine", "tx": "7E0", "category": "powertrain", "confidence": "standard" },
+    { "id": "tcm", "name": "Transmission / CVT", "tx": "7E1", "category": "powertrain", "confidence": "standard" },
+    { "id": "abs", "name": "ABS", "tx": "740", "rx": "760", "category": "chassis", "confidence": "community" },
+    { "id": "eps", "name": "Power steering", "tx": "742", "rx": "762", "category": "chassis", "confidence": "community" },
+    { "id": "meter", "name": "Meter (cluster)", "tx": "743", "rx": "763", "category": "infotainment", "confidence": "community" },
+    { "id": "bcm", "name": "BCM (body control)", "tx": "745", "rx": "765", "dialect": "kwp", "category": "body", "confidence": "community" },
+    { "id": "srs", "name": "Airbag", "tx": "752", "rx": "772", "category": "safety", "confidence": "community" }
+  ],
+  "pids": [],
+  "features": [],
+  "actions": [],
+  "notes": [
+    {
+      "title": "Where these addresses come from",
+      "text": "Addresses are those widely used by the Nissan community (e.g. Leaf tools). Confirm with Modules → Scan (11-bit); module sets vary by model."
+    },
+    {
+      "title": "BCM settings",
+      "text": "Nissan BCM work-support settings (auto lock, interior lamp timer, horn chirp, etc.) are stored in the BCM. Use DID Explorer in KWP mode on the BCM: snapshot, change one setting in the car's own settings menu if available, snapshot again, compare."
+    },
+    {
+      "title": "Oil reset",
+      "text": "On most Nissans the maintenance/oil reminder is reset from the cluster settings menu."
+    }
+  ],
+  "dtcDescriptions": {}
+}
